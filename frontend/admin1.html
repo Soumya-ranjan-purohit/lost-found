@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Access</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --admin-gradient: linear-gradient(135deg, #f72585, #b5179e);
+            --user-gradient: linear-gradient(135deg, #4cc9f0, #4361ee);
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 2rem;
+            animation: fadeIn 1s ease;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .portals-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .portal-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.8s ease;
+        }
+        
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+        
+        .admin.portal-card::before {
+            background: var(--admin-gradient);
+        }
+        
+        .user.portal-card::before {
+            background: var(--user-gradient);
+        }
+        
+        .portal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .portal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.8rem;
+        }
+        
+        .portal-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin .portal-icon {
+            background: var(--admin-gradient);
+        }
+        
+        .user .portal-icon {
+            background: var(--user-gradient);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .portal-subtitle {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+        
+        .portal-description {
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        .features {
+            margin-bottom: 2rem;
+        }
+        
+        .features h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .features ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .features li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .features i {
+            margin-right: 0.8rem;
+            font-size: 0.9rem;
+            width: 20px;
+        }
+        
+        .admin .features i {
+            color: var(--danger);
+        }
+        
+        .user .features i {
+            color: var(--success);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin .btn {
+            background: var(--admin-gradient);
+        }
+        
+        .user .btn {
+            background: var(--user-gradient);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn i {
+            margin-left: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .btn:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Login Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: slideUp 0.4s ease;
+        }
+        
+        .modal-header {
+            background: var(--admin-gradient);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .modal-header h2 {
+            color: white;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            transform: scale(1.1);
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .login-btn {
+            background: var(--admin-gradient);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .signup-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .signup-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            color: var(--gray);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .portals-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .portal-card {
+                width: 100%;
+                padding: 2rem;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .portal-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .portal-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .portal-card {
+                padding: 1.5rem;
+            }
+            
+            .modal-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Welcome to Portal</h1>
+            <p class="subtitle">Choose your access portal to continue</p>
+        </header>
+        
+        <div class="portals-container">
+            <div class="portal-card admin">
+                <div class="portal-header">
+                    <div class="portal-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <h2>Admin Portal</h2>
+                        <p class="portal-subtitle">Full administrative privileges required</p>
+                    </div>
+                </div>
+                <p class="portal-description">
+                    Access the administrative dashboard to manage users, view analytics, and control system settings with elevated privileges.
+                </p>
+                
+                <div class="features">
+                    <h3>Key Features:</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> User management and permissions</li>
+                        <li><i class="fas fa-check-circle"></i> System analytics and reporting</li>
+                        <li><i class="fas fa-check-circle"></i> Configuration and settings control</li>
+                        <li><i class="fas fa-check-circle"></i> Security and access logs</li>
+                    </ul>
+                </div>
+                
+                <button id="adminBtn" class="btn">Enter Admin Portal <i class="fas fa-arrow-right"></i></button>
+            </div>
+            
+            <div class="portal-card user">
+                <div class="portal-header">
+                    <div class="portal-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <h2>User Portal</h2>
+                        <p class="portal-subtitle">Available for all registered users</p>
+                    </div>
+                </div>
+                <p class="portal-description">
+                    Access the user dashboard to manage your profile, submit requests, and interact with system features designed for everyday use.
+                </p>
+                
+                <div class="features">
+                    <h3>Key Features:</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Profile management and settings</li>
+                        <li><i class="fas fa-check-circle"></i> Request submission and tracking</li>
+                        <li><i class="fas fa-check-circle"></i> Interactive system features</li>
+                        <li><i class="fas fa-check-circle"></i> Personal dashboard and metrics</li>
+                    </ul>
+                </div>
+                
+                <a href="user.html" class="btn">Enter User Portal <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Login</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" class="form-control" placeholder="Enter admin username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter admin password" required>
+                    </div>
+                    <button type="submit" class="login-btn">Login <i class="fas fa-sign-in-alt"></i></button>
+                </form>
+                <div class="signup-link">
+                    <p>Don't have an account? <a href="#" id="signupLink">Sign up</a></p>
+                </div>
+                <div class="form-footer">
+                    <p>For security reasons, admin access is restricted to authorized personnel only.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Signup Modal -->
+    <div id="adminSignupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Sign Up</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="adminSignupForm">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-username">Username</label>
+                        <input type="text" id="new-username" class="form-control" placeholder="Choose a username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">Password</label>
+                        <input type="password" id="new-password" class="form-control" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" class="form-control" placeholder="Confirm your password" required>
+                    </div>
+                    <button type="submit" class="login-btn">Sign Up <i class="fas fa-user-plus"></i></button>
+                </form>
+                <div class="signup-link">
+                    <p>Already have an account? <a href="#" id="loginLink">Log in</a></p>
+                </div>
+                <div class="form-footer">
+                    <p>Admin accounts require verification by system administrators.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Portal System. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Support</a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const adminBtn = document.getElementById('adminBtn');
+            const adminLoginModal = document.getElementById('adminLoginModal');
+            const adminSignupModal = document.getElementById('adminSignupModal');
+            const closeModal = document.querySelectorAll('.close-modal');
+            const adminLoginForm = document.getElementById('adminLoginForm');
+            const adminSignupForm = document.getElementById('adminSignupForm');
+            const signupLink = document.getElementById('signupLink');
+            const loginLink = document.getElementById('loginLink');
+            
+            // Open admin login modal
+            adminBtn.addEventListener('click', function() {
+                adminLoginModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            });
+            
+            // Close modal when clicking X
+            closeModal.forEach(closeBtn => {
+                closeBtn.addEventListener('click', function() {
+                    adminLoginModal.style.display = 'none';
+                    adminSignupModal.style.display = 'none';
+                    document.body.style.overflow = 'auto'; // Re-enable scrolling
+                });
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === adminLoginModal) {
+                    adminLoginModal.style.display = 'none';
+                    document.body.style.overflow = 'auto'; // Re-enable scrolling
+                }
+                if (event.target === adminSignupModal) {
+                    adminSignupModal.style.display = 'none';
+                    document.body.style.overflow = 'auto'; // Re-enable scrolling
+                }
+            });
+            
+            // Switch to signup modal
+            signupLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                adminLoginModal.style.display = 'none';
+                adminSignupModal.style.display = 'flex';
+            });
+            
+            // Switch to login modal
+            loginLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                adminSignupModal.style.display = 'none';
+                adminLoginModal.style.display = 'flex';
+            });
+            
+            // Handle admin login form submission
+            adminLoginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // Simple validation - in a real app, this would connect to a backend
+                if (username && password) {
+                    // Show loading state
+                    const submitBtn = adminLoginForm.querySelector('.login-btn');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+                    submitBtn.disabled = true;
+                    
+                    // Simulate authentication process
+                    setTimeout(() => {
+                        // For demo purposes, accept any non-empty credentials
+                        alert(`Admin login successful! Welcome, ${username}. Redirecting to admin dashboard...`);
+                        
+                        // Reset form and close modal
+                        adminLoginForm.reset();
+                        adminLoginModal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                        
+                        // Reset button
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        
+                        // Navigate to backadmin.html
+                        window.location.href = 'backadmin.html';
+                    }, 1500);
+                } else {
+                    alert('Please enter both username and password.');
+                }
+            });
+            
+            // Handle admin signup form submission
+            adminSignupForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const fullname = document.getElementById('fullname').value;
+                const email = document.getElementById('email').value;
+                const username = document.getElementById('new-username').value;
+                const password = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                
+                // Simple validation
+                if (fullname && email && username && password && confirmPassword) {
+                    if (password !== confirmPassword) {
+                        alert('Passwords do not match. Please try again.');
+                        return;
+                    }
+                    
+                    // Show loading state
+                    const submitBtn = adminSignupForm.querySelector('.login-btn');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+                    submitBtn.disabled = true;
+                    
+                    // Simulate account creation process
+                    setTimeout(() => {
+                        alert(`Admin account created successfully! Welcome, ${fullname}. Redirecting to admin dashboard...`);
+                        
+                        // Reset form and close modal
+                        adminSignupForm.reset();
+                        adminSignupModal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                        
+                        // Reset button
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        
+                        // Navigate to backadmin.html
+                        window.location.href = 'backadmin.html';
+                    }, 1500);
+                } else {
+                    alert('Please fill in all fields.');
+                }
+            });
+            
+            // Add animation to cards when page loads
+            const cards = document.querySelectorAll('.portal-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 300);
+            });
+        });
+    </script>
+</body>
+</html>
