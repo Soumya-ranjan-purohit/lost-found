@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #f5f7fa;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 1rem;
+            border-radius: 0 0 10px 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header-content {
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .report-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0.8rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+        
+        .report-btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .search-container {
+            display: flex;
+            max-width: 700px;
+            margin: 1.5rem auto;
+        }
+        
+        .search-box {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .search-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            padding: 0 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+            gap: 1rem;
+        }
+        
+        .tab {
+            padding: 0.5rem 1.5rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tab.active {
+            background-color: white;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .tab:hover:not(.active) {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Main Content Styles */
+        .content {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        
+        /* Filters Sidebar */
+        .filters {
+            flex: 0 0 300px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+        
+        .filter-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.3rem 0;
+            transition: var(--transition);
+        }
+        
+        .filter-option:hover {
+            color: var(--primary);
+        }
+        
+        .filter-option input {
+            margin-right: 0.5rem;
+        }
+        
+        .filter-option.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .select-box {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            background-color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .select-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .date-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        
+        .date-input {
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .date-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        /* Items List */
+        .items-list {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .item-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 0;
+            box-shadow: var(--shadow);
+            width: 100%;
+            height: auto;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+        
+        .item-image {
+            width: 100%;
+            height: 180px;
+            background-color: #e8f4fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #eee;
+            overflow: hidden;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .item-content {
+            padding: 1.5rem;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .item-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            background-color: #fff3cd;
+            color: #856404;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .status-badge.found {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .item-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .meta-icon {
+            color: var(--primary);
+            width: 16px;
+            text-align: center;
+        }
+        
+        .item-description {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .item-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: #e8f4fd;
+        }
+        
+        hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 1.5rem 0;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            color: var(--gray);
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        /* Report Item Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.4s ease;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .modal-header h2 {
+            color: white;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            transform: scale(1.1);
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--accent);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .file-upload {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .file-input-container {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-input-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            border: 2px dashed #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .file-input-label:hover {
+            border-color: var(--primary);
+            background-color: #e8f4fd;
+        }
+        
+        .file-input-label i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .file-input-label span {
+            font-weight: 500;
+            color: var(--secondary);
+        }
+        
+        .file-input-label small {
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+        
+        .file-name {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .report-type {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .report-type-option {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .report-type-option:hover {
+            border-color: var(--primary);
+        }
+        
+        .report-type-option.active {
+            border-color: var(--primary);
+            background-color: #e8f4fd;
+        }
+        
+        .report-type-option i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        /* Status Message */
+        .status-message {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .status-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status-message.info {
+            background-color: #cce7ff;
+            color: #004085;
+            border: 1px solid #b3d7ff;
+        }
+        
+        /* Loading Spinner */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .filters {
+                width: 100%;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                border-radius: 50px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .search-btn {
+                border-radius: 50px;
+                padding: 0.8rem;
+            }
+            
+            .items-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .report-btn {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 1rem;
+                align-self: center;
+            }
+            
+            .report-type {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .modal-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <button class="report-btn" id="reportBtn">
+            <i class="fas fa-plus"></i> Report Item
+        </button>
+        
+        <div class="header-content">
+            <h1>Find Your Lost Belongings</h1>
+            <p class="subtitle">Search through our database of lost and found items. Reuniting people with their valuables since 2025.</p>
+            
+            <div class="search-container">
+                <input type="text" class="search-box" placeholder="Search lost or found items by name, category, or location...">
+                <button class="search-btn">Search</button>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="lost">Lost Items</div>
+                <div class="tab" data-tab="found">Found Items</div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="content">
+            <aside class="filters">
+                <h2>Filters</h2>
+                
+                <div class="filter-section">
+                    <h2>Category</h2>
+                    <select class="select-box" id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="watches">Watches</option>
+                        <option value="mobile">Mobile Phone</option>
+                        <option value="wallet">Wallet</option>
+                        <option value="bag">Bag</option>
+                        <option value="jewelry">Jewelry</option>
+                        <option value="keys">Keys</option>
+                        <option value="documents">Documents</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="clothing">Clothing</option>
+                    </select>
+                </div>
+                
+                <div class="filter-section">
+                    <h2>Location</h2>
+                    <input type="text" class="search-box" id="locationFilter" placeholder="Enter location" style="border-radius: 5px; width: 100%;">
+                </div>
+                
+                <div class="filter-section">
+                    <h2>Date Range</h2>
+                    <div class="date-inputs">
+                        <input type="date" class="date-input" id="dateFrom" placeholder="mm/dd/yyyy">
+                        <input type="date" class="date-input" id="dateTo" placeholder="mm/dd/yyyy">
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h2>Sort By</h2>
+                    <div class="filter-options">
+                        <div class="filter-option active">
+                            <input type="radio" id="newest" name="sort" value="newest" checked>
+                            <label for="newest">Newest First</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="oldest" name="sort" value="oldest">
+                            <label for="oldest">Oldest First</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="relevance" name="sort" value="relevance">
+                            <label for="relevance">Most Relevant</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" id="applyFilters" style="width: 100%; margin-top: 1rem;">Apply Filters</button>
+                <button class="btn btn-outline" id="clearFilters" style="width: 100%; margin-top: 0.5rem;">Clear Filters</button>
+            </aside>
+            
+            <main class="items-list" id="itemsList">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Report Item Modal -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Report Item</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="statusMsg" class="status-message" style="display: none;"></div>
+                
+                <form id="reportForm" enctype="multipart/form-data">
+                    <div class="report-type">
+                        <div class="report-type-option active" data-type="lost">
+                            <i class="fas fa-search"></i>
+                            <div>Lost Item</div>
+                        </div>
+                        <div class="report-type-option" data-type="found">
+                            <i class="fas fa-check-circle"></i>
+                            <div>Found Item</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemName" class="required">Item Name</label>
+                        <input type="text" id="itemName" name="itemName" class="form-control" placeholder="Enter item name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" class="form-control" placeholder="Describe the item in detail (color, brand, distinguishing features)"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date" class="required" id="dateLabel">Date Lost</label>
+                            <input type="date" id="date" name="dateLost" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="category" class="required">Category</label>
+                            <select id="category" name="category" class="form-control" required>
+                                <option value="">Select Category</option>
+                                <option value="watches">Watches</option>
+                                <option value="mobile">Mobile Phone</option>
+                                <option value="wallet">Wallet</option>
+                                <option value="bag">Bag</option>
+                                <option value="jewelry">Jewelry</option>
+                                <option value="keys">Keys</option>
+                                <option value="documents">Documents</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location" class="required" id="locationLabel">Location</label>
+                        <input type="text" id="location" name="location" class="form-control" placeholder="Enter location where item was lost/found" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact" class="required">Contact Information</label>
+                        <input type="text" id="contact" name="contact" class="form-control" placeholder="Email or phone number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Item Image</label>
+                        <div class="file-upload">
+                            <div class="file-input-container">
+                                <input type="file" id="itemImage" name="lostItemImage" class="file-input" accept="image/*" required>
+                                <label for="itemImage" class="file-input-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Choose File</span>
+                                    <small>Click to browse your device</small>
+                                </label>
+                            </div>
+                            <div class="file-name" id="fileName">No file chosen</div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Report
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Lost & Found Portal. Reuniting people with their valuables since 2025.</p>
+    </footer>
+
+    <script>
+        // API endpoints
+        const API_BASE_URL = "http://localhost:8000/api/v1";
+        const LOST_ITEMS_API = `${API_BASE_URL}/lost`;
+        const FOUND_ITEMS_API = `${API_BASE_URL}/found`;
+        const POST_LOST_ITEM_API = `${API_BASE_URL}/lost/post-lost-item`;
+        const POST_FOUND_ITEM_API = `${API_BASE_URL}/found/post-found-item`;
+
+        // Global variables to store items
+        let allItems = [];
+        let currentItems = [];
+        let currentTab = 'lost'; // Track the current active tab
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the page
+            initializePage();
+            
+            // Tab functionality
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    currentTab = this.getAttribute('data-tab');
+                    filterItemsByType(currentTab);
+                });
+            });
+            
+            // Filter option selection
+            const filterOptions = document.querySelectorAll('.filter-option');
+            filterOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const radio = this.querySelector('input[type="radio"]');
+                    if (radio) {
+                        // Remove active class from all options in the same group
+                        const groupName = radio.getAttribute('name');
+                        document.querySelectorAll(`input[name="${groupName}"]`).forEach(input => {
+                            input.parentElement.classList.remove('active');
+                        });
+                        
+                        // Add active class to selected option
+                        radio.checked = true;
+                        this.classList.add('active');
+                    }
+                });
+            });
+            
+            // Search functionality
+            const searchBtn = document.querySelector('.search-btn');
+            const searchBox = document.querySelector('.search-box');
+            
+            searchBtn.addEventListener('click', function() {
+                performSearch();
+            });
+            
+            searchBox.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const query = searchBox.value.trim();
+                if (query) {
+                    filterItemsBySearch(query);
+                } else {
+                    // If search is empty, show items based on current tab
+                    filterItemsByType(currentTab);
+                }
+            }
+            
+            // Apply filters button
+            document.getElementById('applyFilters').addEventListener('click', function() {
+                applyFilters();
+            });
+            
+            // Clear filters button
+            document.getElementById('clearFilters').addEventListener('click', function() {
+                clearFilters();
+            });
+            
+            // Report Item Modal functionality
+            const reportBtn = document.getElementById('reportBtn');
+            const reportModal = document.getElementById('reportModal');
+            const closeModal = document.querySelector('.close-modal');
+            const reportForm = document.getElementById('reportForm');
+            const statusMsg = document.getElementById('statusMsg');
+            const fileInput = document.getElementById('itemImage');
+            const fileNameDisplay = document.getElementById('fileName');
+            const reportTypeOptions = document.querySelectorAll('.report-type-option');
+            
+            // Open report modal
+            reportBtn.addEventListener('click', function() {
+                reportModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                statusMsg.style.display = 'none';
+            });
+            
+            // Close modal when clicking X
+            closeModal.addEventListener('click', function() {
+                reportModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === reportModal) {
+                    reportModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Report type selection
+            reportTypeOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    reportTypeOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const reportType = this.getAttribute('data-type');
+                    updateFormLabels(reportType);
+                });
+            });
+            
+            // File input functionality - show selected file name
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    fileNameDisplay.textContent = this.files[0].name;
+                } else {
+                    fileNameDisplay.textContent = 'No file chosen';
+                }
+            });
+            
+            // Handle report form submission - SINGLE FIXED VERSION
+            reportForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const itemName = document.getElementById('itemName').value;
+                const date = document.getElementById('date').value;
+                const category = document.getElementById('category').value;
+                const location = document.getElementById('location').value;
+                const contact = document.getElementById('contact').value;
+                const description = document.getElementById('description').value;
+                const reportType = document.querySelector('.report-type-option.active').getAttribute('data-type');
+                const itemImage = document.getElementById('itemImage').files[0];
+                
+                // Simple validation
+                if (itemName && date && category && location && contact && itemImage) {
+                    // Show loading state
+                    const submitBtn = reportForm.querySelector('.submit-btn');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+                    submitBtn.disabled = true;
+                    
+                    // Show status message
+                    statusMsg.textContent = "Uploading...";
+                    statusMsg.className = "status-message info";
+                    statusMsg.style.display = "block";
+                    
+                    try {
+                        // Create FormData for file upload
+                        const formData = new FormData();
+                        
+                        // Add all form fields to FormData
+                        formData.append('itemName', itemName);
+                        formData.append('description', description);
+                        formData.append('category', category);
+                        formData.append('location', location);
+                        formData.append('contact', contact);
+                        
+                        // Determine which API endpoint and field names to use
+                        let apiUrl;
+                        if (reportType === 'lost') {
+                            apiUrl = POST_LOST_ITEM_API;
+                            formData.append('dateLost', date);
+                            formData.append('lostItemImage', itemImage);
+                        } else {
+                            apiUrl = POST_FOUND_ITEM_API;
+                            formData.append('datefound', date);
+                            formData.append('foundItemImage', itemImage);
+                        }
+                        
+                        console.log('Submitting to:', apiUrl);
+                        console.log('FormData entries:');
+                        for (let pair of formData.entries()) {
+                            console.log(pair[0] + ': ', pair[1]);
+                        }
+                        
+                        // Submit to backend
+                        const res = await fetch(apiUrl, {
+                            method: "POST",
+                            body: formData
+                        });
+                        
+                        // Check if response is OK before trying to parse JSON
+                        if (!res.ok) {
+                            const errorText = await res.text();
+                            throw new Error(`Server error: ${res.status} ${res.statusText}. Response: ${errorText}`);
+                        }
+                        
+                        const data = await res.json();
+                        
+                        statusMsg.textContent = data.message || "Item submitted successfully!";
+                        statusMsg.className = "status-message success";
+                        
+                        // Reset form and close modal after success
+                        setTimeout(() => {
+                            reportForm.reset();
+                            fileNameDisplay.textContent = 'No file chosen';
+                            reportModal.style.display = 'none';
+                            document.body.style.overflow = 'auto';
+                            statusMsg.style.display = 'none';
+                            
+                            // Refresh the items list
+                            initializePage();
+                        }, 1500);
+                        
+                    } catch (error) {
+                        console.error("Error submitting item:", error);
+                        statusMsg.textContent = "Error submitting item. Please try again. " + error.message;
+                        statusMsg.className = "status-message error";
+                    } finally {
+                        // Reset button
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }
+                } else {
+                    statusMsg.textContent = "Please fill in all required fields and select an image.";
+                    statusMsg.className = "status-message error";
+                    statusMsg.style.display = "block";
+                }
+            });
+        });
+        
+        // Initialize the page with items
+        async function initializePage() {
+            try {
+                await fetchAllItems();
+                filterItemsByType(currentTab); // Show items based on current tab
+            } catch (error) {
+                console.error("Error initializing page:", error);
+                document.getElementById('itemsList').innerHTML = '<div class="error-message">Failed to load items. Please try again later.</div>';
+            }
+        }
+        
+        // Fetch all items from backend
+        async function fetchAllItems() {
+            try {
+                // Show loading state
+                document.getElementById('itemsList').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+                
+                // Fetch lost items
+                const lostResponse = await fetch(LOST_ITEMS_API);
+                if (!lostResponse.ok) {
+                    throw new Error(`HTTP error! status: ${lostResponse.status}`);
+                }
+                const lostItems = await lostResponse.json();
+                
+                // Fetch found items
+                const foundResponse = await fetch(FOUND_ITEMS_API);
+                if (!foundResponse.ok) {
+                    throw new Error(`HTTP error! status: ${foundResponse.status}`);
+                }
+                const foundItems = await foundResponse.json();
+                
+                // Combine and format items
+                allItems = [
+                    ...lostItems.map(item => ({
+                        ...item,
+                        type: 'lost',
+                        image: item.lostItemImage,
+                        status: 'pending'
+                    })),
+                    ...foundItems.map(item => ({
+                        ...item,
+                        type: 'found',
+                        image: item.foundItemImage,
+                        status: 'found'
+                    }))
+                ];
+                
+                currentItems = [...allItems];
+            } catch (error) {
+                console.error("Error fetching items:", error);
+                throw error;
+            }
+        }
+        
+        // Render items to the page
+        function renderItems(items) {
+            const itemsList = document.getElementById('itemsList');
+            
+            if (items.length === 0) {
+                itemsList.innerHTML = '<div class="no-items">No items found matching your criteria.</div>';
+                return;
+            }
+            
+            itemsList.innerHTML = '';
+            
+            items.forEach(item => {
+                const itemCard = document.createElement('div');
+                itemCard.className = 'item-card';
+                
+                const statusClass = item.status === 'found' ? 'found' : '';
+                
+                itemCard.innerHTML = `
+                    <div class="item-image">
+                        ${item.image ? 
+                            `<img src="${item.image}" alt="${item.itemName}" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\'fas fa-${getItemIcon(item.category)}\' style=\'font-size: 3rem; color: #3498db;\'></i>';">` :
+                            `<i class="fas fa-${getItemIcon(item.category)}" style="font-size: 3rem; color: #3498db;"></i>`
+                        }
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3 class="item-title">${item.itemName}</h3>
+                            <div class="status-badge ${statusClass}">
+                                <i class="fas fa-${item.status === 'found' ? 'check-circle' : 'clock'}"></i> ${item.status === 'found' ? 'Found' : 'Pending'}
+                            </div>
+                        </div>
+                        
+                        <div class="item-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt meta-icon"></i>
+                                ${item.location}
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar meta-icon"></i>
+                                ${formatDate(item.dateLost || item.datefound || item.date)}
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-tag meta-icon"></i>
+                                ${formatCategory(item.category)}
+                            </div>
+                        </div>
+                        
+                        <p class="item-description">
+                            ${item.description || "No description provided"}
+                        </p>
+                        
+                        <div class="item-actions">
+                            <button class="btn btn-primary" data-id="${item.id}">View Details</button>
+                        </div>
+                    </div>
+                `;
+                
+                itemsList.appendChild(itemCard);
+            });
+            
+            // Add event listeners to view details buttons
+            const viewDetailsBtns = document.querySelectorAll('.btn-primary');
+            viewDetailsBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const itemId = this.getAttribute('data-id');
+                    const item = currentItems.find(i => i.id == itemId);
+                    if (item) {
+                        showItemDetails(item);
+                    }
+                });
+            });
+        }
+        
+        // Filter items by type (lost/found)
+        function filterItemsByType(type) {
+            currentItems = allItems.filter(item => item.type === type);
+            renderItems(currentItems);
+        }
+        
+        // Filter items by search query
+        function filterItemsBySearch(query) {
+            // First filter by current tab, then by search query
+            const tabFilteredItems = allItems.filter(item => item.type === currentTab);
+            currentItems = tabFilteredItems.filter(item => 
+                item.itemName.toLowerCase().includes(query.toLowerCase()) ||
+                (item.description && item.description.toLowerCase().includes(query.toLowerCase())) ||
+                item.location.toLowerCase().includes(query.toLowerCase()) ||
+                (item.category && item.category.toLowerCase().includes(query.toLowerCase()))
+            );
+            renderItems(currentItems);
+        }
+        
+        // Apply all filters
+        function applyFilters() {
+            const category = document.getElementById('categoryFilter').value;
+            const location = document.getElementById('locationFilter').value;
+            const dateFrom = document.getElementById('dateFrom').value;
+            const dateTo = document.getElementById('dateTo').value;
+            const sortBy = document.querySelector('input[name="sort"]:checked').value;
+            
+            // Start with items filtered by current tab
+            currentItems = allItems.filter(item => item.type === currentTab);
+            
+            // Filter by category
+            if (category !== 'all') {
+                currentItems = currentItems.filter(item => 
+                    item.category && item.category.toLowerCase() === category.toLowerCase()
+                );
+            }
+            
+            // Filter by location
+            if (location) {
+                currentItems = currentItems.filter(item => 
+                    item.location && item.location.toLowerCase().includes(location.toLowerCase())
+                );
+            }
+            
+            // Filter by date range
+            if (dateFrom) {
+                currentItems = currentItems.filter(item => {
+                    const itemDate = new Date(item.dateLost || item.datefound || item.date);
+                    const fromDate = new Date(dateFrom);
+                    return itemDate >= fromDate;
+                });
+            }
+            
+            if (dateTo) {
+                currentItems = currentItems.filter(item => {
+                    const itemDate = new Date(item.dateLost || item.datefound || item.date);
+                    const toDate = new Date(dateTo);
+                    return itemDate <= toDate;
+                });
+            }
+            
+            // Sort items
+            if (sortBy === 'newest') {
+                currentItems.sort((a, b) => new Date(b.dateLost || b.datefound || b.date) - new Date(a.dateLost || a.datefound || a.date));
+            } else if (sortBy === 'oldest') {
+                currentItems.sort((a, b) => new Date(a.dateLost || a.datefound || a.date) - new Date(b.dateLost || b.datefound || b.date));
+            }
+            
+            renderItems(currentItems);
+        }
+        
+        // Clear all filters
+        function clearFilters() {
+            document.getElementById('categoryFilter').value = 'all';
+            document.getElementById('locationFilter').value = '';
+            document.getElementById('dateFrom').value = '';
+            document.getElementById('dateTo').value = '';
+            document.getElementById('newest').checked = true;
+            document.querySelector('.filter-option.active').classList.remove('active');
+            document.getElementById('newest').parentElement.classList.add('active');
+            
+            // Reset to current tab items
+            currentItems = allItems.filter(item => item.type === currentTab);
+            renderItems(currentItems);
+        }
+        
+        // Show item details
+        function showItemDetails(item) {
+            alert(`Item Details:\n\nName: ${item.itemName}\nCategory: ${formatCategory(item.category)}\nLocation: ${item.location}\nDate: ${formatDate(item.dateLost || item.datefound || item.date)}\nStatus: ${item.status}\n\nDescription: ${item.description || "No description provided"}\n\nContact: ${item.contact}`);
+        }
+        
+        // Update form labels based on report type
+        function updateFormLabels(type) {
+            const dateLabel = document.getElementById('dateLabel');
+            const locationLabel = document.getElementById('locationLabel');
+            const fileInput = document.getElementById('itemImage');
+            
+            if (type === 'lost') {
+                dateLabel.textContent = 'Date Lost *';
+                locationLabel.textContent = 'Location Lost *';
+                fileInput.name = 'lostItemImage';
+            } else {
+                dateLabel.textContent = 'Date Found *';
+                locationLabel.textContent = 'Location Found *';
+                fileInput.name = 'foundItemImage';
+            }
+        }
+        
+        // Get appropriate icon for item category
+        function getItemIcon(category) {
+            const icons = {
+                'watches': 'clock',
+                'mobile': 'mobile-alt',
+                'wallet': 'wallet',
+                'bag': 'briefcase',
+                'jewelry': 'gem',
+                'keys': 'key',
+                'documents': 'file',
+                'electronics': 'laptop',
+                'clothing': 'tshirt'
+            };
+            
+            return icons[category] || 'question-circle';
+        }
+        
+        // Format category for display
+        function formatCategory(category) {
+            if (!category) return 'Uncategorized';
+            return category.charAt(0).toUpperCase() + category.slice(1).replace(/([A-Z])/g, ' $1');
+        }
+        
+        // Format date for display
+        function formatDate(dateString) {
+            if (!dateString) return 'Unknown date';
+            
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+            } catch (e) {
+                return dateString;
+            }
+        }
+    </script>
+</body>
+</html>

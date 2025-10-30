@@ -339,7 +339,76 @@
             border-radius: 0 5px 5px 0;
             cursor: pointer;
         }
+        /* Admin Cards */
+        .admin-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
 
+        .admin-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+
+        .admin-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .admin-role {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .admin-contact {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .admin-contact a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .admin-contact a:hover {
+            background-color: var(--primary);
+            color: white;
+        }
         /* Mobile Menu Toggle */
         .mobile-menu-toggle {
             display: none;
@@ -354,7 +423,190 @@
             cursor: pointer;
             z-index: 101;
         }
+        /* Page Content */
+        .page-content {
+            display: block;
+        }
 
+        .page-content.hidden {
+            display: none;
+        }
+
+        /* Items List */
+        .items-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .item-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            height: auto;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .item-image {
+            width: 100%;
+            height: 180px;
+            background-color: #e8f4fd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #eee;
+            overflow: hidden;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .item-content {
+            padding: 1.5rem;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .item-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            background-color: #fff3cd;
+            color: #856404;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .status-badge.found {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .item-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .meta-icon {
+            color: var(--primary);
+            width: 16px;
+            text-align: center;
+        }
+        
+        .item-description {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .item-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: #e8f4fd;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
         /* Responsive Design */
         @media (max-width: 992px) {
             .charts-section {
@@ -380,6 +632,10 @@
             }
             
             .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .items-list {
                 grid-template-columns: 1fr;
             }
         }
@@ -410,179 +666,394 @@
         </div>
         <div class="sidebar-menu">
             <ul>
-                <li class="active"><a href="#"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
-                <li><a href="#"><i class="fas fa-search"></i> <span>Lost Items</span></a></li>
-                <li><a href="#"><i class="fas fa-check-circle"></i> <span>Found Items</span></a></li>
-                <li><a href="#"><i class="fas fa-user-shield"></i> <span>Admins</span></a></li>
-                <li><a href="#"><i class="fas fa-tags"></i> <span>Categories</span></a></li>
-                <li><a href="#"><i class="fas fa-hand-holding-usd"></i> <span>Claim Requests</span></a></li>
-                <li><a href="#"><i class="fas fa-users"></i> <span>Users</span></a></li>
-                <li><a href="#"><i class="fas fa-chart-bar"></i> <span>Reports</span></a></li>
-                <li><a href="#"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+                <li class="active"><a href="#" data-page="dashboard"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                <li><a href="#" data-page="lost-items"><i class="fas fa-search"></i> <span>Lost Items</span></a></li>
+                <li><a href="#" data-page="found-items"><i class="fas fa-check-circle"></i> <span>Found Items</span></a></li>
+                <li><a href="#" data-page="admins"><i class="fas fa-user-shield"></i> <span>Admins</span></a></li>
+                <li><a href="#" data-page="categories"><i class="fas fa-tags"></i> <span>Categories</span></a></li>
+                <li><a href="#" data-page="claim-requests"><i class="fas fa-hand-holding-usd"></i> <span>Claim Requests</span></a></li>
+                <li><a href="#" data-page="users"><i class="fas fa-users"></i> <span>Users</span></a></li>
+                <li><a href="#" data-page="reports"><i class="fas fa-chart-bar"></i> <span>Reports</span></a></li>
+                <li><a href="#" data-page="logout"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
             </ul>
         </div>
     </div>
 
     <!-- Main Content -->
     <div class="main-content">
-        <div class="header">
-            <h1>Lost & Found Portal - Admin Dashboard</h1>
-            <div class="user-info">
-                <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff" alt="Admin">
-                <div>
-                    <h4>Welcome, admin</h4>
-                    <p>Administrator</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Search Bar -->
-        <div class="search-bar">
-            <input type="text" placeholder="Type here to search...">
-            <button><i class="fas fa-search"></i></button>
-        </div>
-
-        <!-- Dashboard Overview -->
-        <div class="dashboard-overview">
-            <h2>Dashboard Overview</h2>
-            <p>Welcome to the Lost & Found Admin Panel. Here you can manage all system data and analytics.</p>
-        </div>
-
-        <!-- Stats Cards -->
-        <div class="stats-cards">
-            <div class="card">
-                <div class="card-header">
-                    <h3>Lost Items</h3>
-                    <i class="fas fa-search"></i>
-                </div>
-                <div class="card-body">
-                    <h2>142</h2>
-                    <p>+12% from last week</p>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-header">
-                    <h3>Found Items</h3>
-                    <i class="fas fa-check-circle"></i>
-                </div>
-                <div class="card-body">
-                    <h2>89</h2>
-                    <p>+8% from last week</p>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-header">
-                    <h3>Claim Requests</h3>
-                    <i class="fas fa-hand-holding-usd"></i>
-                </div>
-                <div class="card-body">
-                    <h2>24</h2>
-                    <p>+5 pending requests</p>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-header">
-                    <h3>Users</h3>
-                    <i class="fas fa-users"></i>
-                </div>
-                <div class="card-body">
-                    <h2>1,254</h2>
-                    <p>+32 new users this month</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Charts Section -->
-        <div class="charts-section">
-            <div class="chart-container">
-                <div class="chart-header">
-                    <h3>Last 7 Days Activity</h3>
-                    <select>
-                        <option>Last 7 Days</option>
-                        <option>Last 30 Days</option>
-                        <option>Last 3 Months</option>
-                    </select>
-                </div>
-                <div class="chart">
-                    <div class="chart-placeholder">
-                        <i class="fas fa-chart-line fa-3x" style="color: #e0e0e0;"></i>
+        <!-- Dashboard Page -->
+        <div class="page-content" id="dashboard-page">
+            <div class="header">
+                <h1>Lost & Found Portal - Admin Dashboard</h1>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff" alt="Admin">
+                    <div>
+                        <h4>Welcome, admin</h4>
+                        <p>Administrator</p>
                     </div>
                 </div>
-                <div class="chart-footer">
-                    <p>Activity trends for the past week showing increased reporting on weekends.</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" placeholder="Type here to search...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Dashboard Overview -->
+            <div class="dashboard-overview">
+                <h2>Dashboard Overview</h2>
+                <p>Welcome to the Lost & Found Admin Panel. Here you can manage all system data and analytics.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Lost Items</h3>
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="card-body">
+                        <h2 id="lostItemsCount">Loading...</h2>
+                        <p id="lostItemsTrend">+12% from last week</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Found Items</h3>
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="card-body">
+                        <h2 id="foundItemsCount">Loading...</h2>
+                        <p id="foundItemsTrend">+8% from last week</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Claim Requests</h3>
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <div class="card-body">
+                        <h2>24</h2>
+                        <p>+5 pending requests</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Users</h3>
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-body">
+                        <h2>1,254</h2>
+                        <p>+32 new users this month</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="chart-container">
-                <div class="chart-header">
-                    <h3>Top 4 Locations Reported</h3>
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Last 7 Days Activity</h3>
+                        <select>
+                            <option>Last 7 Days</option>
+                            <option>Last 30 Days</option>
+                            <option>Last 3 Months</option>
+                        </select>
+                    </div>
+                    <div class="chart">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line fa-3x" style="color: #e0e0e0;"></i>
+                        </div>
+                    </div>
+                    <div class="chart-footer">
+                        <p>Activity trends for the past week showing increased reporting on weekends.</p>
+                    </div>
                 </div>
-                <ul class="location-list">
-                    <li>City Mall Parking <span class="count">42</span></li>
-                    <li>Library Main Hall <span class="count">38</span></li>
-                    <li>University Campus <span class="count">35</span></li>
-                    <li>Bus Terminal <span class="count">27</span></li>
-                </ul>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Top 4 Locations Reported</h3>
+                    </div>
+                    <ul class="location-list" id="topLocationsList">
+                        <li>Loading locations... <span class="count">...</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Status Distribution -->
+            <div class="charts-section">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Status Distribution</h3>
+                    </div>
+                    <div class="chart">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-pie fa-3x" style="color: #e0e0e0;"></i>
+                        </div>
+                    </div>
+                    <ul class="status-list">
+                        <li>Pending <span class="count">24%</span></li>
+                        <li>Resolved <span class="count">52%</span></li>
+                        <li>Found <span class="count">24%</span></li>
+                    </ul>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <ul class="activity-list">
+                        <li>
+                            <div class="activity-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>New Lost Item Reported</h4>
+                                <p>Wallet reported at City Mall - 2 hours ago</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="activity-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>Item Successfully Claimed</h4>
+                                <p>Laptop returned to owner - 5 hours ago</p>
+                            </div>
+                        </li> 
+                        <li>
+                            <div class="activity-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>New User Registration</h4>
+                                <p>John Doe joined the portal - Yesterday</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="activity-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <div class="activity-details">
+                                <h4>New Category Added</h4>
+                                <p>Electronics category created - 2 days ago</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
 
-        <!-- Status Distribution -->
-        <div class="charts-section">
-            <div class="chart-container">
-                <div class="chart-header">
-                    <h3>Status Distribution</h3>
-                </div>
-                <div class="chart">
-                    <div class="chart-placeholder">
-                        <i class="fas fa-chart-pie fa-3x" style="color: #e0e0e0;"></i>
+        <!-- Lost Items Page -->
+        <div class="page-content hidden" id="lost-items-page">
+            <div class="header">
+                <h1>Lost Items Management</h1>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff" alt="Admin">
+                    <div>
+                        <h4>Welcome, admin</h4>
+                        <p>Administrator</p>
                     </div>
                 </div>
-                <ul class="status-list">
-                    <li>Pending <span class="count">24%</span></li>
-                    <li>Resolved <span class="count">52%</span></li>
-                    <li>Found <span class="count">24%</span></li>
-                </ul>
             </div>
 
-            <div class="chart-container">
-                <div class="chart-header">
-                    <h3>Recent Activity</h3>
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" placeholder="Search lost items...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Lost Items List -->
+            <div class="items-list" id="lostItemsList">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Found Items Page -->
+        <div class="page-content hidden" id="found-items-page">
+            <div class="header">
+                <h1>Found Items Management</h1>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff" alt="Admin">
+                    <div>
+                        <h4>Welcome, admin</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" placeholder="Search found items...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Found Items List -->
+            <div class="items-list" id="foundItemsList">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admins Page -->
+        <div class="page-content hidden" id="admins-page">
+            <div class="header">
+                <h1>Administrators</h1>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff" alt="Admin">
+                    <div>
+                        <h4>Welcome, admin</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" placeholder="Search administrators...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Admin Cards Section -->
+            <div class="admin-cards">
+                <div class="admin-card">
+                    <img src="https://ui-avatars.com/api/?name=Soumya+Ranjan+Purohit&background=4361ee&color=fff" alt="Soumya Ranjan Purohit" class="admin-avatar">
+                    <h3 class="admin-name">Soumya Ranjan Purohit</h3>
+                    <p class="admin-role">System Administrator</p>
+                    <p>Manages system configurations and user permissions.</p>
+                    <div class="admin-contact">
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fas fa-phone"></i></a>
+                        <a href="#"><i class="fas fa-comment"></i></a>
+                    </div>
+                </div>
+                
+                <div class="admin-card">
+                    <img src="https://ui-avatars.com/api/?name=SSI+Pritam+Biswal&background=3f37c9&color=fff" alt="SSI Pritam Biswal" class="admin-avatar">
+                    <h3 class="admin-name">SSI Pritam Biswal</h3>
+                    <p class="admin-role">Security Administrator</p>
+                    <p>Handles security protocols and access controls.</p>
+                    <div class="admin-contact">
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fas fa-phone"></i></a>
+                        <a href="#"><i class="fas fa-comment"></i></a>
+                    </div>
+                </div>
+                
+                <div class="admin-card">
+                    <img src="https://ui-avatars.com/api/?name=Narayan+Dalei&background=4cc9f0&color=fff" alt="Narayan Dalei" class="admin-avatar">
+                    <h3 class="admin-name">Narayan Dalei</h3>
+                    <p class="admin-role">Data Administrator</p>
+                    <p>Manages database operations and data integrity.</p>
+                    <div class="admin-contact">
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fas fa-phone"></i></a>
+                        <a href="#"><i class="fas fa-comment"></i></a>
+                    </div>
+                </div>
+                
+                <div class="admin-card">
+                    <img src="https://ui-avatars.com/api/?name=Laxman+Beshra&background=f72585&color=fff" alt="Laxman Beshra" class="admin-avatar">
+                    <h3 class="admin-name">Laxman Beshra</h3>
+                    <p class="admin-role">Support Administrator</p>
+                    <p>Provides technical support and user assistance.</p>
+                    <div class="admin-contact">
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fas fa-phone"></i></a>
+                        <a href="#"><i class="fas fa-comment"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Statistics -->
+            <div class="stats-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Total Administrators</h3>
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="card-body">
+                        <h2>4</h2>
+                        <p>Active system administrators</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Admin Activity</h3>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-body">
+                        <h2>87%</h2>
+                        <p>Average activity rate this week</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Tasks Completed</h3>
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="card-body">
+                        <h2>142</h2>
+                        <p>Tasks completed this month</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>System Health</h3>
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="card-body">
+                        <h2>98%</h2>
+                        <p>Optimal system performance</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Admin Activity -->
+            <div class="recent-activity">
+                <div class="activity-header">
+                    <h3>Recent Admin Activity</h3>
+                    <a href="#" style="color: var(--primary); text-decoration: none;">View All</a>
                 </div>
                 <ul class="activity-list">
                     <li>
                         <div class="activity-icon">
-                            <i class="fas fa-search"></i>
+                            <i class="fas fa-user-cog"></i>
                         </div>
                         <div class="activity-details">
-                            <h4>New Lost Item Reported</h4>
-                            <p>Wallet reported at City Mall - 2 hours ago</p>
+                            <h4>Soumya Ranjan Purohit updated system settings</h4>
+                            <p>2 hours ago</p>
                         </div>
                     </li>
                     <li>
                         <div class="activity-icon">
-                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-shield-alt"></i>
                         </div>
                         <div class="activity-details">
-                            <h4>Item Successfully Claimed</h4>
-                            <p>Laptop returned to owner - 5 hours ago</p>
-                        </div>
-                    </li> 
-                    <li>
-                        <div class="activity-icon">
-                            <i class="fas fa-user-plus"></i>
-                        </div>
-                        <div class="activity-details">
-                            <h4>New User Registration</h4>
-                            <p>John Doe joined the portal - Yesterday</p>
+                            <h4>SSI Pritam Biswal reviewed security logs</h4>
+                            <p>5 hours ago</p>
                         </div>
                     </li>
                     <li>
                         <div class="activity-icon">
-                            <i class="fas fa-tags"></i>
+                            <i class="fas fa-database"></i>
                         </div>
                         <div class="activity-details">
-                            <h4>New Category Added</h4>
-                            <p>Electronics category created - 2 days ago</p>
+                            <h4>Narayan Dalei performed database backup</h4>
+                            <p>Yesterday</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="activity-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>Laxman Beshra resolved 5 user tickets</h4>
+                            <p>2 days ago</p>
                         </div>
                     </li>
                 </ul>
@@ -591,13 +1062,46 @@
     </div>
 
     <script>
+        // API endpoints
+        const API_BASE_URL = "http://localhost:8000/api/v1";
+        const LOST_ITEMS_API = `${API_BASE_URL}/lost`;
+        const FOUND_ITEMS_API = `${API_BASE_URL}/found`;
+
         document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the dashboard
+            initializeDashboard();
+            
             // Sidebar menu item selection
             const menuItems = document.querySelectorAll('.sidebar-menu li');
+            const pageContents = document.querySelectorAll('.page-content');
+            
             menuItems.forEach(item => {
                 item.addEventListener('click', function() {
+                    // Remove active class from all menu items
                     menuItems.forEach(i => i.classList.remove('active'));
+                    // Add active class to clicked menu item
                     this.classList.add('active');
+                    
+                    // Get the page name from data attribute
+                    const pageName = this.querySelector('a').getAttribute('data-page');
+                    
+                    // Hide all page contents
+                    pageContents.forEach(page => {
+                        page.classList.add('hidden');
+                    });
+                    
+                    // Show the selected page
+                    const selectedPage = document.getElementById(`${pageName}-page`);
+                    if (selectedPage) {
+                        selectedPage.classList.remove('hidden');
+                        
+                        // Load specific data for the page
+                        if (pageName === 'lost-items') {
+                            loadLostItems();
+                        } else if (pageName === 'found-items') {
+                            loadFoundItems();
+                        }
+                    }
                 });
             });
 
@@ -629,6 +1133,362 @@
                 });
             }, 300);
         });
+        
+        // Initialize the dashboard with data from backend
+        async function initializeDashboard() {
+            try {
+                await fetchItemCounts();
+                await fetchTopLocations();
+            } catch (error) {
+                console.error("Error initializing dashboard:", error);
+                document.getElementById('lostItemsCount').textContent = 'Error';
+                document.getElementById('foundItemsCount').textContent = 'Error';
+                document.getElementById('topLocationsList').innerHTML = '<li>Error loading locations</li>';
+            }
+        }
+        
+        // Fetch item counts from backend
+        async function fetchItemCounts() {
+            try {
+                // Show loading state
+                document.getElementById('lostItemsCount').innerHTML = '<div class="spinner" style="width: 30px; height: 30px;"></div>';
+                document.getElementById('foundItemsCount').innerHTML = '<div class="spinner" style="width: 30px; height: 30px;"></div>';
+                
+                // Fetch lost items
+                const lostResponse = await fetch(LOST_ITEMS_API);
+                if (!lostResponse.ok) {
+                    throw new Error(`HTTP error! status: ${lostResponse.status}`);
+                }
+                const lostItems = await lostResponse.json();
+                
+                // Fetch found items
+                const foundResponse = await fetch(FOUND_ITEMS_API);
+                if (!foundResponse.ok) {
+                    throw new Error(`HTTP error! status: ${foundResponse.status}`);
+                }
+                const foundItems = await foundResponse.json();
+                
+                // Update the UI with counts
+                document.getElementById('lostItemsCount').textContent = lostItems.length;
+                document.getElementById('foundItemsCount').textContent = foundItems.length;
+                
+                // Calculate trends (in a real app, you'd compare with previous data)
+                // For now, we'll just show static text
+                document.getElementById('lostItemsTrend').textContent = "+12% from last week";
+                document.getElementById('foundItemsTrend').textContent = "+8% from last week";
+                
+            } catch (error) {
+                console.error("Error fetching item counts:", error);
+                document.getElementById('lostItemsCount').textContent = 'Error';
+                document.getElementById('foundItemsCount').textContent = 'Error';
+                throw error;
+            }
+        }
+        
+        // Fetch and display top locations
+        async function fetchTopLocations() {
+            try {
+                // Show loading state
+                document.getElementById('topLocationsList').innerHTML = '<li>Loading locations... <span class="count">...</span></li>';
+                
+                // Fetch lost items
+                const lostResponse = await fetch(LOST_ITEMS_API);
+                if (!lostResponse.ok) {
+                    throw new Error(`HTTP error! status: ${lostResponse.status}`);
+                }
+                const lostItems = await lostResponse.json();
+                
+                // Fetch found items
+                const foundResponse = await fetch(FOUND_ITEMS_API);
+                if (!foundResponse.ok) {
+                    throw new Error(`HTTP error! status: ${foundResponse.status}`);
+                }
+                const foundItems = await foundResponse.json();
+                
+                // Combine all items
+                const allItems = [...lostItems, ...foundItems];
+                
+                // Count items by location
+                const locationCounts = {};
+                
+                allItems.forEach(item => {
+                    const location = item.location;
+                    if (location) {
+                        if (locationCounts[location]) {
+                            locationCounts[location]++;
+                        } else {
+                            locationCounts[location] = 1;
+                        }
+                    }
+                });
+                
+                // Convert to array and sort by count (descending)
+                const sortedLocations = Object.entries(locationCounts)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 4); // Get top 4
+                
+                // Update the UI
+                const locationsList = document.getElementById('topLocationsList');
+                locationsList.innerHTML = '';
+                
+                if (sortedLocations.length === 0) {
+                    locationsList.innerHTML = '<li>No location data available</li>';
+                    return;
+                }
+                
+                sortedLocations.forEach(([location, count]) => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `${location} <span class="count">${count}</span>`;
+                    locationsList.appendChild(li);
+                });
+                
+            } catch (error) {
+                console.error("Error fetching top locations:", error);
+                document.getElementById('topLocationsList').innerHTML = '<li>Error loading locations</li>';
+                throw error;
+            }
+        }
+        
+        // Load lost items for the lost items page
+        async function loadLostItems() {
+            try {
+                const lostItemsList = document.getElementById('lostItemsList');
+                lostItemsList.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+                
+                // Fetch lost items
+                const response = await fetch(LOST_ITEMS_API);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const lostItems = await response.json();
+                
+                // Render lost items
+                renderLostItems(lostItems);
+            } catch (error) {
+                console.error("Error loading lost items:", error);
+                document.getElementById('lostItemsList').innerHTML = '<div class="error-message">Failed to load lost items. Please try again later.</div>';
+            }
+        }
+        
+        // Load found items for the found items page
+        async function loadFoundItems() {
+            try {
+                const foundItemsList = document.getElementById('foundItemsList');
+                foundItemsList.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+                
+                // Fetch found items
+                const response = await fetch(FOUND_ITEMS_API);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const foundItems = await response.json();
+                
+                // Render found items
+                renderFoundItems(foundItems);
+            } catch (error) {
+                console.error("Error loading found items:", error);
+                document.getElementById('foundItemsList').innerHTML = '<div class="error-message">Failed to load found items. Please try again later.</div>';
+            }
+        }
+        
+        // Render lost items to the page
+        function renderLostItems(items) {
+            const itemsList = document.getElementById('lostItemsList');
+            
+            if (items.length === 0) {
+                itemsList.innerHTML = '<div class="no-items">No lost items found.</div>';
+                return;
+            }
+            
+            itemsList.innerHTML = '';
+            
+            items.forEach(item => {
+                const itemCard = document.createElement('div');
+                itemCard.className = 'item-card';
+                
+                itemCard.innerHTML = `
+                    <div class="item-image">
+                        ${item.lostItemImage ? 
+                            `<img src="${item.lostItemImage}" alt="${item.itemName}" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\'fas fa-${getItemIcon(item.category)}\' style=\'font-size: 3rem; color: #4361ee;\'></i>';">` :
+                            `<i class="fas fa-${getItemIcon(item.category)}" style="font-size: 3rem; color: #4361ee;"></i>`
+                        }
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3 class="item-title">${item.itemName}</h3>
+                            <div class="status-badge">
+                                <i class="fas fa-clock"></i> Pending
+                            </div>
+                        </div>
+                        
+                        <div class="item-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt meta-icon"></i>
+                                ${item.location}
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar meta-icon"></i>
+                                ${formatDate(item.dateLost)}
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-tag meta-icon"></i>
+                                ${formatCategory(item.category)}
+                            </div>
+                        </div>
+                        
+                        <p class="item-description">
+                            ${item.description || "No description provided"}
+                        </p>
+                        
+                        <div class="item-actions">
+                            <button class="btn btn-success" data-id="${item.id}" onclick="approveItem('lost', ${item.id})">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="btn btn-danger" data-id="${item.id}" onclick="rejectItem('lost', ${item.id})">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                itemsList.appendChild(itemCard);
+            });
+        }
+        
+        // Render found items to the page
+        function renderFoundItems(items) {
+            const itemsList = document.getElementById('foundItemsList');
+            
+            if (items.length === 0) {
+                itemsList.innerHTML = '<div class="no-items">No found items found.</div>';
+                return;
+            }
+            
+            itemsList.innerHTML = '';
+            
+            items.forEach(item => {
+                const itemCard = document.createElement('div');
+                itemCard.className = 'item-card';
+                
+                itemCard.innerHTML = `
+                    <div class="item-image">
+                        ${item.foundItemImage ? 
+                            `<img src="${item.foundItemImage}" alt="${item.itemName}" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\'fas fa-${getItemIcon(item.category)}\' style=\'font-size: 3rem; color: #4361ee;\'></i>';">` :
+                            `<i class="fas fa-${getItemIcon(item.category)}" style="font-size: 3rem; color: #4361ee;"></i>`
+                        }
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3 class="item-title">${item.itemName}</h3>
+                            <div class="status-badge found">
+                                <i class="fas fa-check-circle"></i> Found
+                            </div>
+                        </div>
+                        
+                        <div class="item-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt meta-icon"></i>
+                                ${item.location}
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar meta-icon"></i>
+                                ${formatDate(item.datefound)}
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-tag meta-icon"></i>
+                                ${formatCategory(item.category)}
+                            </div>
+                        </div>
+                        
+                        <p class="item-description">
+                            ${item.description || "No description provided"}
+                        </p>
+                        
+                        <div class="item-actions">
+                            <button class="btn btn-success" data-id="${item.id}" onclick="approveItem('found', ${item.id})">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="btn btn-danger" data-id="${item.id}" onclick="rejectItem('found', ${item.id})">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                itemsList.appendChild(itemCard);
+            });
+        }
+        
+        // Approve item function
+        function approveItem(type, itemId) {
+            if (confirm(`Are you sure you want to approve this ${type} item?`)) {
+                // In a real application, you would send an API request to approve the item
+                console.log(`Approving ${type} item with ID: ${itemId}`);
+                alert(`Item approved successfully!`);
+                
+                // Refresh the items list
+                if (type === 'lost') {
+                    loadLostItems();
+                } else {
+                    loadFoundItems();
+                }
+            }
+        }
+        
+        // Reject item function
+        function rejectItem(type, itemId) {
+            if (confirm(`Are you sure you want to reject this ${type} item?`)) {
+                // In a real application, you would send an API request to reject the item
+                console.log(`Rejecting ${type} item with ID: ${itemId}`);
+                alert(`Item rejected successfully!`);
+                
+                // Refresh the items list
+                if (type === 'lost') {
+                    loadLostItems();
+                } else {
+                    loadFoundItems();
+                }
+            }
+        }
+        
+        // Get appropriate icon for item category
+        function getItemIcon(category) {
+            const icons = {
+                'watches': 'clock',
+                'mobile': 'mobile-alt',
+                'wallet': 'wallet',
+                'bag': 'briefcase',
+                'jewelry': 'gem',
+                'keys': 'key',
+                'documents': 'file',
+                'electronics': 'laptop',
+                'clothing': 'tshirt'
+            };
+            
+            return icons[category] || 'question-circle';
+        }
+        
+        // Format category for display
+        function formatCategory(category) {
+            if (!category) return 'Uncategorized';
+            return category.charAt(0).toUpperCase() + category.slice(1).replace(/([A-Z])/g, ' $1');
+        }
+        
+        // Format date for display
+        function formatDate(dateString) {
+            if (!dateString) return 'Unknown date';
+            
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+            } catch (e) {
+                return dateString;
+            }
+        }
     </script>
 </body>
 </html>
